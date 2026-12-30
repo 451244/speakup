@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpeakUp - AI 英语口语教练</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #09111f;
+        --panel: rgba(18, 31, 52, 0.88);
+        --panel-strong: #15233a;
+        --text: #f7f9fc;
+        --muted: #aab6c8;
+        --primary: #7c8cff;
+        --primary-strong: #6475f5;
+        --accent: #65dec2;
+        --border: rgba(255, 255, 255, 0.09);
+      }
+
+      * { box-sizing: border-box; }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background:
+          radial-gradient(circle at 15% 15%, rgba(124, 140, 255, 0.16), transparent 28rem),
+          radial-gradient(circle at 85% 80%, rgba(101, 222, 194, 0.09), transparent 24rem),
+          var(--bg);
+        color: var(--text);
+      }
+
+      .shell {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 28px 0;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 28px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        box-shadow: 0 10px 30px rgba(124, 140, 255, 0.24);
+      }
+
+      .status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 16px var(--accent);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.75fr);
+        gap: 20px;
+      }
+
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        background: var(--panel);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.22);
+        backdrop-filter: blur(18px);
+      }
+
+      .coach {
+        min-height: 520px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 42px;
+        text-align: center;
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: var(--accent);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        max-width: 620px;
+        margin: 0;
+        font-size: clamp(30px, 5vw, 52px);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+      }
+
+      .prompt {
+        max-width: 600px;
+        margin: 18px auto 34px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .mic-wrap {
+        position: relative;
+        display: grid;
+        place-items: center;
+      }
+
+      .mic-ring {
+        position: absolute;
+        width: 142px;
+        height: 142px;
+        border: 1px solid rgba(124, 140, 255, 0.22);
+        border-radius: 50%;
+        animation: pulse 2.4s ease-out infinite;
+      }
+
+      .mic {
+        position: relative;
+        width: 112px;
+        height: 112px;
+        border: 0;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #8896ff, #6171ec);
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 18px 44px rgba(124, 140, 255, 0.38);
+        transition: transform 180ms ease, filter 180ms ease;
+      }
+
+      .mic:hover { transform: translateY(-3px); filter: brightness(1.06); }
+      .mic:active { transform: scale(0.96); }
+
+      .mic svg { width: 42px; height: 42px; }
+
+      .mic-label {
+        margin-top: 22px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .side-card {
+        padding: 22px;
+      }
+
+      .side-card h2 {
+        margin: 0 0 16px;
+        font-size: 15px;
+      }
+
+      .score {
+        display: grid;
+        grid-template-columns: 82px 1fr;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .score-ring {
+        display: grid;
+        place-items: center;
+        width: 82px;
+        height: 82px;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at center, var(--panel-strong) 58%, transparent 60%),
+          conic-gradient(var(--accent) 0 86%, rgba(255, 255, 255, 0.08) 86%);
+        font-size: 24px;
+        font-weight: 800;
+      }
+
+      .score-copy strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .score-copy span {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .progress-row {
+        display: grid;
+        grid-template-columns: 94px 1fr 34px;
+        align-items: center;
+        gap: 10px;
+        margin: 12px 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .track {
+        height: 7px;
+        overflow: hidden;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .fill {
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--primary), var(--accent));
+      }
+
+      .progress-row b {
+        color: var(--text);
+        text-align: right;
+      }
+
+      .tip {
+        margin-top: auto;
+        border-left: 3px solid var(--accent);
+        padding: 14px 16px;
+        border-radius: 4px 12px 12px 4px;
+        background: rgba(101, 222, 194, 0.07);
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+
+      @keyframes pulse {
+        0% { transform: scale(0.78); opacity: 0.8; }
+        75%, 100% { transform: scale(1.18); opacity: 0; }
+      }
+
+      @media (max-width: 820px) {
+        .grid { grid-template-columns: 1fr; }
+        .coach { min-height: 440px; padding: 34px 20px; }
+        .sidebar { display: grid; grid-template-columns: 1fr 1fr; }
+        .tip { grid-column: 1 / -1; }
+      }
+
+      @media (max-width: 560px) {
+        .shell { width: min(100% - 20px, 1120px); padding-top: 16px; }
+        .status { display: none; }
+        .sidebar { grid-template-columns: 1fr; }
+        .tip { grid-column: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <nav>
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M4 12.5C4 7.8 7.6 4 12 4s8 3.8 8 8.5S16.4 21 12 21c-1.2 0-2.3-.3-3.3-.8L5 21l1.1-3.2A8 8 0 0 1 4 12.5Z" fill="white"/>
+              <path d="M8 13.2c1.2 1.1 2.5 1.7 4 1.7s2.8-.6 4-1.7" stroke="#6475f5" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </span>
+          SpeakUp
+        </div>
+        <div class="status"><span class="status-dot"></span>AI Coach 在线</div>
+      </nav>
+
+      <div class="grid">
+        <section class="card coach">
+          <p class="eyebrow">每日口语练习</p>
+          <h1>Tell me about a place you would like to visit.</h1>
+          <p class="prompt">用 30-60 秒介绍这个地方，并说明为什么想去。可以边说边停顿，不用追求完美。</p>
+
+          <div class="mic-wrap">
+            <div class="mic-ring"></div>
+            <button class="mic" id="recordButton" type="button" aria-label="开始录音">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="8" y="2" width="8" height="13" rx="4"/>
+                <path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/>
+              </svg>
+            </button>
+          </div>
+          <div class="mic-label" id="micLabel">点击开始练习</div>
+        </section>
+
+        <aside class="sidebar">
+          <section class="card side-card">
+            <h2>本次表现</h2>
+            <div class="score">
+              <div class="score-ring">86</div>
+              <div class="score-copy">
+                <strong>表现很好</strong>
+                <span>发音清晰，表达自然</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card side-card">
+            <h2>能力分析</h2>
+            <div class="progress-row">
+              <span>流利度</span>
+              <div class="track"><div class="fill" style="width: 88%"></div></div>
+              <b>88</b>
+            </div>
+            <div class="progress-row">
+              <span>发音</span>
+              <div class="track"><div class="fill" style="width: 84%"></div></div>
+              <b>84</b>
+            </div>
+            <div class="progress-row">
+              <span>词汇</span>
+              <div class="track"><div class="fill" style="width: 79%"></div></div>
+              <b>79</b>
+            </div>
+          </section>
+
+          <section class="tip">
+            <strong>Coach 提示：</strong> 下次尝试加入一个具体例子，让回答更加生动。
+          </section>
+        </aside>
+      </div>
+    </main>
+
+    <script>
+      const button = document.getElementById("recordButton");
+      const label = document.getElementById("micLabel");
+      let recording = false;
+
+      button.addEventListener("click", () => {
+        recording = !recording;
+        label.textContent = recording ? "正在聆听……再次点击结束" : "练习已结束，正在分析";
+        button.style.filter = recording ? "brightness(1.14) saturate(1.15)" : "";
+      });
+    </script>
+  </body>
+</html>
