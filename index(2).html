@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1224">
+<title>SpeakUp｜英语口语训练</title>
+<style>
+:root{--bg:#0b1224;--panel:#121e35;--panel2:#182743;--line:#293a59;--text:#f4f7ff;--muted:#9baac3;--mint:#66dfc2;--blue:#7c8cff;--danger:#ff7c8c;--radius:22px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#1a2b50 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}
+button,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1060px;margin:auto;padding:22px 20px 70px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:38px}.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:800}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#8295ff,#5bdcc5);display:grid;place-items:center;color:#101a30;font-weight:900;font-size:20px}.tag{font-size:12px;color:var(--muted);letter-spacing:.08em}.eyebrow{color:var(--mint);font-size:12px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}.hero{margin-bottom:28px}.hero h1{font-size:clamp(32px,6vw,54px);line-height:1.12;letter-spacing:-.04em;margin:12px 0}.hero p{color:var(--muted);max-width:620px;margin:0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 14px}.section-head h2{font-size:19px;margin:0}.section-head p{font-size:13px;color:var(--muted);margin:3px 0 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,rgba(25,41,69,.96),rgba(16,28,49,.96));border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:0 12px 36px #0002}.module{min-height:205px;display:flex;flex-direction:column;gap:14px;transition:.2s}.module:hover{transform:translateY(-2px);border-color:#536a9a}.module-top{display:flex;justify-content:space-between;align-items:center}.module-icon{font-size:25px}.pill{border:1px solid #38506e;color:#b9c8df;border-radius:99px;padding:4px 10px;font-size:11px}.module h3{font-size:23px;margin:0}.module p{font-size:14px;color:var(--muted);margin:0}.chips{display:flex;gap:7px;flex-wrap:wrap}.chip{font-size:11px;color:#c2cee1;background:#263652;padding:5px 9px;border-radius:8px}.primary,.secondary,.ghost{border:0;border-radius:13px;padding:12px 17px;font-weight:700}.primary{background:linear-gradient(100deg,#8293ff,#5bd9c0);color:#0b1830}.secondary{background:#263956;color:#e8efff;border:1px solid #3a5073}.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}.module .primary{margin-top:auto;align-self:flex-start}.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.plan-item{background:#172640;border:1px solid var(--line);border-radius:16px;padding:15px}.plan-item b{display:block;font-size:14px}.plan-item span{display:block;color:var(--muted);font-size:12px;margin-top:5px}.progress{height:7px;background:#293a59;border-radius:20px;overflow:hidden;margin:12px 0 7px}.progress i{display:block;height:100%;width:0;background:var(--mint)}.small{font-size:12px;color:var(--muted)}.hidden{display:none!important}.back{background:none;border:0;color:#b8c8e1;padding:0;margin:0 0 20px}.practice-head{display:flex;justify-content:space-between;gap:15px;align-items:center}.practice-head h1{font-size:clamp(26px,5vw,38px);margin:8px 0}.question{font-size:clamp(23px,4vw,34px);line-height:1.3;font-weight:750;margin:18px 0}.cn{color:#b5c3d9;font-size:15px}.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.record-area{text-align:center;padding:28px 16px}.mic{width:100px;height:100px;border-radius:50%;border:0;background:linear-gradient(145deg,#8995ff,#5d70dc);color:white;font-size:36px;box-shadow:0 0 0 10px #7486ff18}.mic.recording{background:linear-gradient(145deg,#ff8796,#d94d70);animation:pulse 1.4s infinite}@keyframes pulse{50%{box-shadow:0 0 0 18px #ff71801a}}.timer{font-variant-numeric:tabular-nums;font-size:25px;font-weight:800;margin:13px}.record-actions{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px}.notice{background:#172b3a;border:1px solid #2c655d;border-left:4px solid var(--mint);padding:14px 16px;border-radius:13px;color:#c4d7d8;font-size:13px}.status{font-size:13px;color:var(--muted);min-height:22px;margin-top:10px}.textarea{width:100%;min-height:125px;background:#0e1a30;border:1px solid var(--line);border-radius:14px;color:var(--text);padding:14px;resize:vertical;outline:none}.textarea:focus{border-color:#7188e8}.checklist{display:grid;gap:10px}.check{display:flex;gap:10px;align-items:start;color:#d2dced;font-size:14px}.check input{accent-color:var(--mint);margin-top:5px}.footer{text-align:center;color:#71819d;font-size:11px;margin-top:34px}
+@media(max-width:680px){.wrap{padding:17px 15px 55px}.top{margin-bottom:30px}.grid{grid-template-columns:1fr}.module{min-height:190px}.plan{grid-template-columns:1fr}.card{padding:18px}.hero h1{font-size:39px}.section-head{align-items:start;flex-direction:column}.practice-head{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top"><div class="brand"><div class="logo">S</div><span>SpeakUp</span></div><div class="tag">YOUR PERSONAL SPEAKING COACH</div></header>
+
+<main id="home">
+  <section class="hero"><div class="eyebrow">SPEAK WITH CONFIDENCE</div><h1>把每一次开口，<br>变成看得见的进步。</h1><p>为考研复试与雅思口语准备的双轨训练空间。先选择备考方向，再进入专属题库与练习流程。</p></section>
+  <div class="section-head"><div><h2>选择你的备考方向</h2><p>两套训练体系，一个学习空间</p></div><span class="small">01 / 02</span></div>
+  <section class="grid">
+    <article class="card module"><div class="module-top"><span class="module-icon">🎓</span><span class="pill">POSTGRADUATE</span></div><h3>考研复试英语</h3><p>围绕面试场景，练习自我介绍、常见问答与专业表达。</p><div class="chips"><span class="chip">自我介绍</span><span class="chip">高频问答</span><span class="chip">导师模拟</span></div><button class="primary" onclick="openModule('grad')">进入考研训练 →</button></article>
+    <article class="card module"><div class="module-top"><span class="module-icon">🌍</span><span class="pill">IELTS SPEAKING</span></div><h3>雅思口语</h3><p>按考试结构训练 Part 1、Part 2 与 Part 3，提升表达连贯度。</p><div class="chips"><span class="chip">Part 1</span><span class="chip">Cue Card</span><span class="chip">Part 3</span></div><button class="primary" onclick="openModule('ielts')">进入雅思训练 →</button></article>
+  </section>
+  <div class="section-head"><div><h2>今日训练计划</h2><p>建议每天练习 15–20 分钟</p></div></div>
+  <section class="card"><div class="plan">
+    <div class="plan-item"><b>01 热身表达</b><span>用英文介绍自己 · 5 分钟</span></div>
+    <div class="plan-item"><b>02 主题练习</b><span>回答一道高频问题 · 10 分钟</span></div>
+    <div class="plan-item"><b>03 复盘总结</b><span>记录表达亮点与待改进点 · 5 分钟</span></div>
+  </div><div class="progress"><i id="progressBar"></i></div><div class="small" id="progressText">已完成 0 / 3 项</div></section>
+  <div class="section-head"><div><h2>练习提示</h2></div></div>
+  <div class="notice">先完整表达，再优化语法与词汇。不要一开始就追求复杂句；每次练习都保留一条可执行的改进目标。</div>
+</main>
+
+<main id="practice" class="hidden">
+  <button class="back" onclick="goHome()">← 返回首页</button>
+  <div class="practice-head"><div><div class="eyebrow" id="moduleEyebrow">PRACTICE</div><h1 id="moduleTitle">考研复试英语</h1><p class="small" id="moduleDesc">围绕面试场景练习</p></div><span class="pill" id="questionCount">QUESTION 01</span></div>
+  <section class="card" style="margin-top:18px">
+    <div class="small" id="questionType">高频问题</div>
+    <div class="question" id="questionEn"></div>
+    <div class="cn" id="questionCn"></div>
+    <div class="meta"><span class="chip" id="timeHint">建议 60–90 秒</span><span class="chip">先组织思路，再自然表达</span></div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px"><button class="secondary" onclick="nextQuestion()">换一道题 ↻</button><button class="ghost" onclick="clearAnswer()">清空文字</button></div>
+  </section>
+  <section class="card record-area" style="margin-top:15px">
+    <div class="eyebrow">VOICE PRACTICE</div><h2 style="margin:5px 0">录下你的回答</h2><p class="small">录音仅保留在当前页面内，不会自动上传。</p>
+    <button id="micButton" class="mic" onclick="toggleRecording()" aria-label="开始录音">🎙</button>
+    <div class="timer" id="timer">00:00</div><div class="small" id="recordLabel">点击麦克风开始录音</div>
+    <div class="record-actions"><button class="secondary" id="stopButton" onclick="stopRecording()" disabled>结束录音</button><button class="ghost" id="playButton" onclick="playRecording()" disabled>试听录音</button></div>
+    <audio id="audioPlayer" controls class="hidden" style="width:100%;margin-top:18px"></audio>
+    <div class="status" id="recordStatus" role="status" aria-live="polite"></div>
+  </section>
+  <section class="card" style="margin-top:15px">
+    <h2 style="font-size:18px;margin:0 0 6px">练习复盘</h2><p class="small">当前版本尚未接入云端语音识别与 AI 评分。这里不会生成虚假的分数；你可以先记录答案，再按清单自查。</p>
+    <label class="small" for="answerText">你的英文回答 / 识别文本（可手动填写）</label>
+    <textarea id="answerText" class="textarea" placeholder="Type or paste your answer here..."></textarea>
+    <div style="margin:13px 0 10px;font-weight:700;font-size:14px">自查清单</div>
+    <div class="checklist">
+      <label class="check"><input type="checkbox" onchange="updateProgress()"> 我直接回应了题目，没有偏题。</label>
+      <label class="check"><input type="checkbox" onchange="updateProgress()"> 我的回答有清楚的开头、展开和结尾。</label>
+      <label class="check"><input type="checkbox" onchange="updateProgress()"> 我使用了具体例子，而不是只罗列观点。</label>
+      <label class="check"><input type="checkbox" onchange="updateProgress()"> 我注意了时态、单复数和句子完整性。</label>
+      <label class="check"><input type="checkbox" onchange="updateProgress()"> 我回听录音并标记了停顿或不清晰的词。</label>
+    </div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:18px"><button class="primary" onclick="saveReview()">保存本次复盘</button><button class="ghost" onclick="downloadAnswer()">导出文字</button></div>
+    <div id="saveStatus" class="status" role="status" aria-live="polite"></div>
+  </section>
+  <div class="notice" style="margin-top:15px"><b>关于真实 AI 分析：</b>目前这个网页是前端版本，尚未配置后端接口。要实现自动转写、发音评测和个性化评分，需要部署 HTTPS 后端并接入语音服务；不要在前端代码中放置 API 密钥。</div>
+</main>
+<footer class="footer">SpeakUp · A focused space for your next answer. · Version 2.0</footer>
+</div>
+<script>
+const bank={
+ grad:[
+  {type:"自我介绍",en:"Could you please introduce yourself briefly?",cn:"请简要介绍一下自己。建议包含教育背景、兴趣方向、相关经历，以及选择该专业的原因。",time:"建议 60–90 秒"},
+  {type:"择校与专业",en:"Why did you choose this university and this major?",cn:"你为什么选择这所学校和这个专业？尽量结合学术兴趣、课程特色和个人规划。",time:"建议 60–90 秒"},
+  {type:"个人优势",en:"What are your strengths and weaknesses?",cn:"你的优点和缺点是什么？优点尽量举例，缺点要说明正在采取的改进方法。",time:"建议 60–90 秒"},
+  {type:"研究兴趣",en:"Could you tell us about your research interests?",cn:"请谈谈你的研究兴趣。可以从感兴趣的问题、已有了解和未来计划展开。",time:"建议 60–90 秒"},
+  {type:"未来规划",en:"What are your plans for postgraduate study?",cn:"你对研究生阶段有什么规划？可以谈课程学习、研究能力和长期目标。",time:"建议 60–90 秒"}
+ ],
+ ielts:[
+  {type:"Part 1 · Hometown",en:"What do you like most about your hometown?",cn:"你最喜欢家乡的什么？回答时给出一个具体细节或个人经历。",time:"建议 20–30 秒"},
+  {type:"Part 1 · Daily life",en:"What do you usually do in your free time?",cn:"你空闲时通常做什么？避免只说活动名称，可以补充频率和原因。",time:"建议 20–30 秒"},
+  {type:"Part 2 · Cue Card",en:"Describe a place you would like to visit.",cn:"描述一个你想去的地方。可以谈它在哪里、你想去的原因，以及你在那里想做什么。",time:"准备 1 分钟 · 陈述 1–2 分钟"},
+  {type:"Part 3 · Travel",en:"Why do people enjoy travelling to different places?",cn:"为什么人们喜欢去不同地方旅行？尝试从个人体验、文化和社会层面展开。",time:"建议 40–60 秒"},
+  {type:"Part 3 · Technology",en:"How has technology changed the way people learn languages?",cn:"科技如何改变人们学习语言的方式？可以比较传统学习与数字化学习。",time:"建议 40–60 秒"}
+ ]
+};
+let currentModule="grad",index=0,stream=null,recorder=null,chunks=[],audioUrl=null,startAt=0,tick=null,elapsed=0;
+const $=id=>document.getElementById(id);
+function openModule(type){currentModule=type;index=0;$("home").classList.add("hidden");$("practice").classList.remove("hidden");renderQuestion();window.scrollTo({top:0,behavior:"smooth"})}
+function goHome(){stopRecording();$("practice").classList.add("hidden");$("home").classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
+function renderQuestion(){const q=bank[currentModule][index];$("moduleTitle").textContent=currentModule==="grad"?"考研复试英语":"雅思口语";$("moduleEyebrow").textContent=currentModule==="grad"?"POSTGRADUATE INTERVIEW":"IELTS SPEAKING";$("moduleDesc").textContent=currentModule==="grad"?"自我介绍 · 高频问答 · 专业表达":"Part 1 · Part 2 · Part 3";$("questionCount").textContent=`QUESTION ${String(index+1).padStart(2,"0")} / ${bank[currentModule].length}`;$("questionType").textContent=q.type;$("questionEn").textContent=q.en;$("questionCn").textContent=q.cn;$("timeHint").textContent=q.time;clearAnswer();$("saveStatus").textContent=""}
+function nextQuestion(){if(recorder&&recorder.state==="recording")stopRecording();index=(index+1)%bank[currentModule].length;renderQuestion()}
+function clearAnswer(){$("answerText").value="";document.querySelectorAll(".checklist input").forEach(x=>x.checked=false);updateProgress()}
+async function toggleRecording(){if(recorder&&recorder.state==="recording"){stopRecording();return}if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){$("recordStatus").textContent="当前浏览器不支持网页录音，请使用较新版本的 Chrome、Edge 或 Safari，并通过 HTTPS 访问。";return}
+try{stream=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];recorder=new MediaRecorder(stream);recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};recorder.onstop=()=>{const blob=new Blob(chunks,{type:recorder.mimeType||"audio/webm"});if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(blob);$("audioPlayer").src=audioUrl;$("audioPlayer").classList.remove("hidden");$("playButton").disabled=false;$("recordLabel").textContent="录音已完成，可以试听";stream.getTracks().forEach(t=>t.stop());stream=null};recorder.start();startAt=Date.now();elapsed=0;updateTimer();tick=setInterval(updateTimer,250);$("micButton").classList.add("recording");$("micButton").textContent="■";$("stopButton").disabled=false;$("recordLabel").textContent="正在录音…再次点击麦克风或点结束录音";$("recordStatus").textContent="录音进行中。请在安静环境下自然表达。"}catch(err){$("recordStatus").textContent=err&&err.name==="NotAllowedError"?"麦克风权限被拒绝，请在浏览器设置中允许此网站使用麦克风。":"无法启动录音，请检查麦克风是否可用。"}}
+function updateTimer(){elapsed=Math.floor((Date.now()-startAt)/1000);$("timer").textContent=String(Math.floor(elapsed/60)).padStart(2,"0")+":"+String(elapsed%60).padStart(2,"0")}
+function stopRecording(){if(tick){clearInterval(tick);tick=null}if(recorder&&recorder.state==="recording"){recorder.stop();$("recordStatus").textContent="录音已保存在当前页面，可点击试听。";}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("micButton").classList.remove("recording");$("micButton").textContent="🎙";$("stopButton").disabled=true;if(recorder&&recorder.state!=="recording")$("recordLabel").textContent="录音结束"}
+function playRecording(){if(audioUrl)$("audioPlayer").play()}
+function updateProgress(){const n=[...document.querySelectorAll(".checklist input")].filter(x=>x.checked).length;$("progressBar").style.width=(n/5*100)+"%";$("progressText").textContent=`复盘完成 ${n} / 5 项`}
+function saveReview(){const q=bank[currentModule][index];const data={module:currentModule,question:q.en,answer:$("answerText").value,checked:[...document.querySelectorAll(".checklist input")].map(x=>x.checked),savedAt:new Date().toLocaleString()};try{const old=JSON.parse(localStorage.getItem("speakup_reviews")||"[]");old.push(data);localStorage.setItem("speakup_reviews",JSON.stringify(old));$("saveStatus").textContent="复盘已保存在本设备浏览器中。";}catch(e){$("saveStatus").textContent="当前浏览器无法保存本地记录，请先导出文字。"}}
+function downloadAnswer(){const q=bank[currentModule][index];const text=`SpeakUp 练习复盘\n${q.type}\n${q.en}\n\n${$("answerText").value}\n`;const a=document.createElement("a");const url=URL.createObjectURL(new Blob([text],{type:"text/plain;charset=utf-8"}));a.href=url;a.download="SpeakUp-practice.txt";a.click();URL.revokeObjectURL(url)}
+window.addEventListener("beforeunload",()=>{if(audioUrl)URL.revokeObjectURL(audioUrl);if(stream)stream.getTracks().forEach(t=>t.stop())});
+</script>
+</body></html>
